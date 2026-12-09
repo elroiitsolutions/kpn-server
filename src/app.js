@@ -19,6 +19,7 @@ import referralRoutes from './routes/referralRoutes.js';
 import cmsRoutes from './routes/cmsRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import celebrationRoutes from './routes/celebrationRoutes.js';
+import careerRoutes from './routes/careerRoutes.js';
 
 const app = express();
 
@@ -63,6 +64,7 @@ app.use('/api/referrals', referralRoutes);
 app.use('/api/cms', cmsRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/celebrations', celebrationRoutes);
+app.use('/api/careers', careerRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
