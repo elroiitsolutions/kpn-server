@@ -35,6 +35,29 @@ export const upload = multer({
   fileFilter,
 });
 
+const resumeFileFilter = (req, file, cb) => {
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  const allowedExtensions = /^\.(pdf|doc|docx)$/i;
+  const isExtValid = allowedExtensions.test(ext);
+  const isMimeValid =
+    /pdf|msword|wordprocessingml\.document/i.test(file.mimetype) ||
+    file.mimetype === 'application/octet-stream';
+
+  if (isExtValid && isMimeValid) {
+    cb(null, true);
+  } else {
+    cb(new Error('Invalid resume format. Only PDF, DOC, and DOCX files are allowed.'));
+  }
+};
+
+export const resumeUpload = multer({
+  storage,
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB max resume size
+  },
+  fileFilter: resumeFileFilter,
+});
+
 export const uploadToCloudinary = (fileBuffer, folder, originalFilename) => {
   return new Promise((resolve, reject) => {
     const fallbackToLocal = (reason) => {
