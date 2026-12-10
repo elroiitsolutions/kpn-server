@@ -62,6 +62,9 @@ export const Blog = sequelize.define(
     seoDescription: {
       type: DataTypes.TEXT,
     },
+    seoKeywords: {
+      type: DataTypes.TEXT,
+    },
     status: {
       type: DataTypes.ENUM('Draft', 'Published', 'Archived'),
       defaultValue: 'Draft',

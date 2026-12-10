@@ -197,6 +197,18 @@ export const Project = sequelize.define(
       type: DataTypes.INTEGER,
       defaultValue: 0,
     },
+    seoTitle: {
+      type: DataTypes.STRING(255),
+      defaultValue: '',
+    },
+    seoDescription: {
+      type: DataTypes.TEXT,
+      defaultValue: '',
+    },
+    seoKeywords: {
+      type: DataTypes.TEXT,
+      defaultValue: '',
+    },
     version: {
       type: DataTypes.INTEGER,
       defaultValue: 1,
