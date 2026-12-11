@@ -9,6 +9,7 @@ import Testimonial from './Testimonial.js';
 import Celebration from './Celebration.js';
 import Award from './Award.js';
 import Career from './Career.js';
+import SeoSetting from './SeoSetting.js';
 import MediaItem from './MediaItem.js';
 import VideoItem from './VideoItem.js';
 import HomepageCMS from './HomepageCMS.js';
@@ -41,6 +42,7 @@ export {
   Celebration,
   Award,
   Career,
+  SeoSetting,
   MediaItem,
   VideoItem,
   HomepageCMS,

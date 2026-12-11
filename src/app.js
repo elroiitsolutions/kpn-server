@@ -20,6 +20,7 @@ import cmsRoutes from './routes/cmsRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import celebrationRoutes from './routes/celebrationRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
+import seoRoutes from './routes/seoRoutes.js';
 
 const app = express();
 
@@ -47,8 +48,8 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-// Serve uploaded static files
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+// Serve uploaded static files with 30-day browser caching for fast repeat loads
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'), { maxAge: '30d' }));
 
 // Mount API Routes
 app.use('/api/auth', authRoutes);
@@ -62,6 +63,7 @@ app.use('/api/videos', videoRoutes);
 app.use('/api/media', mediaRoutes);
 app.use('/api/referrals', referralRoutes);
 app.use('/api/cms', cmsRoutes);
+app.use('/api/seo', seoRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/celebrations', celebrationRoutes);
 app.use('/api/careers', careerRoutes);

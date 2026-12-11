@@ -48,6 +48,22 @@ export const connectDB = async () => {
         await sequelize.query("ALTER TABLE `projects` ADD COLUMN `plotSizes` VARCHAR(150) DEFAULT ''");
         console.log("[Migration] Added missing 'plotSizes' column to 'projects' table.");
       }
+
+      if (!existingColNames.has('seoTitle')) {
+        await sequelize.query("ALTER TABLE `projects` ADD COLUMN `seoTitle` VARCHAR(255) DEFAULT ''");
+      }
+      if (!existingColNames.has('seoDescription')) {
+        await sequelize.query("ALTER TABLE `projects` ADD COLUMN `seoDescription` TEXT");
+      }
+      if (!existingColNames.has('seoKeywords')) {
+        await sequelize.query("ALTER TABLE `projects` ADD COLUMN `seoKeywords` TEXT");
+      }
+
+      const [blogCols] = await sequelize.query("SHOW COLUMNS FROM `blogs`");
+      const existingBlogCols = new Set(blogCols.map((c) => c.Field));
+      if (!existingBlogCols.has('seoKeywords')) {
+        await sequelize.query("ALTER TABLE `blogs` ADD COLUMN `seoKeywords` TEXT");
+      }
     } catch (migErr) {
       console.warn('[Migration Notice]:', migErr.message);
     }
