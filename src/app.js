@@ -49,7 +49,17 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // Serve uploaded static files with 30-day browser caching for fast repeat loads
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'), { maxAge: '30d' }));
+app.use(
+  '/uploads',
+  express.static(path.join(process.cwd(), 'uploads'), {
+    maxAge: '30d',
+    setHeaders: (res, filePath) => {
+      if (filePath.toLowerCase().endsWith('.pdf') && filePath.includes(`${path.sep}brochures${path.sep}`)) {
+        res.setHeader('Content-Disposition', `attachment; filename="${path.basename(filePath)}"`);
+      }
+    },
+  })
+);
 
 // Mount API Routes
 app.use('/api/auth', authRoutes);
