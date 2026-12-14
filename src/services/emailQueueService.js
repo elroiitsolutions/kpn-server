@@ -8,7 +8,7 @@ import EmailJob from '../models/EmailJob.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const logoPath = path.resolve(__dirname, '../assets/kpn_logo.png');
+const logoPath = path.resolve(__dirname, '../assets/newlogoo.jpeg');
 
 /**
  * Returns a configured nodemailer SMTP transporter from current .env variables.
@@ -43,7 +43,7 @@ export function getLogoAttachment() {
   return hasLocal
     ? [
         {
-          filename: 'kpn_logo.png',
+          filename: 'newlogoo.jpeg',
           path: logoPath,
           cid: 'kpnlogo',
         },
@@ -130,9 +130,7 @@ class EmailQueueService {
 
       const fromAddress =
         process.env.SMTP_FROM ||
-        (process.env.SMTP_USER
-          ? `"KPN Promoters" <${process.env.SMTP_USER}>`
-          : '"KPN Promoters" <noreply@kpnpromoters.in>');
+        '"KPN Promoters (No-Reply)" <noreply@kpnpromoters.in>';
 
       const attachments = getLogoAttachment();
 
@@ -144,6 +142,7 @@ class EmailQueueService {
         try {
           const mailOptions = {
             from: fromAddress,
+            replyTo: 'noreply@kpnpromoters.in',
             to: job.recipient,
             subject: job.subject,
             html: job.htmlContent,
