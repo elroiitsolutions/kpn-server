@@ -7,7 +7,7 @@ import emailQueueService from './emailQueueService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const logoPath = path.resolve(__dirname, '../assets/kpn_logo.png');
+const logoPath = path.resolve(__dirname, '../assets/newlogoo.jpeg');
 
 /**
  * Helper to return CID inline attachment config or web fallback for KPN logo in emails
@@ -15,11 +15,11 @@ const logoPath = path.resolve(__dirname, '../assets/kpn_logo.png');
 function getLogoConfig() {
   const hasLocal = fs.existsSync(logoPath);
   return {
-    src: hasLocal ? 'cid:kpnlogo' : 'https://www.kpnpromoters.in/images/kpn_logo.png',
+    src: hasLocal ? 'cid:kpnlogo' : 'https://kpnpromoters.in/images/newlogoo.jpeg',
     attachments: hasLocal
       ? [
           {
-            filename: 'kpn_logo.png',
+            filename: 'newlogoo.jpeg',
             path: logoPath,
             cid: 'kpnlogo',
           },
@@ -334,8 +334,8 @@ class EmailNotificationProvider {
       process.env.ADMIN_URL && !process.env.ADMIN_URL.includes('localhost')
         ? process.env.ADMIN_URL
         : (process.env.CLIENT_URL && !process.env.CLIENT_URL.includes('localhost')
-            ? `${process.env.CLIENT_URL.replace(/\/$/, '')}/admin/enquiries`
-            : 'https://kpndemos.netlify.app/admin/enquiries');
+            ? `${process.env.CLIENT_URL.replace(/\/$/, '')}/admin`
+            : 'https://kpnpromoters.in/admin');
 
     const html = `
 <!DOCTYPE html>
