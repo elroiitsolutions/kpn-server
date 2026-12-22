@@ -209,6 +209,10 @@ export const Project = sequelize.define(
       type: DataTypes.TEXT,
       defaultValue: '',
     },
+    sellDoSrd: {
+      type: DataTypes.STRING(100),
+      defaultValue: '',
+    },
     version: {
       type: DataTypes.INTEGER,
       defaultValue: 1,

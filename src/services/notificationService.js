@@ -4,6 +4,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import emailQueueService from './emailQueueService.js';
+import { SellDoNotificationProvider } from './sellDoService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -442,13 +443,70 @@ class EmailNotificationProvider {
   }
 }
 
+function formatWhatsAppNumber(rawPhone) {
+  const digits = String(rawPhone || '').replace(/[^\d+]/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('+')) return digits;
+  if (digits.length === 10) return `+91${digits}`;
+  return `+${digits}`;
+}
+
 class WhatsAppNotificationProvider {
   async sendLeadNotification(enquiry) {
-    if (!process.env.WHATSAPP_API_KEY) {
+    dotenv.config({ override: true });
+    const apiKey = (process.env.WHATSAPP_API_KEY || '').trim();
+    const campaignName = (process.env.AISENSY_CAMPAIGN_NAME || '').trim();
+
+    if (!apiKey) {
       return false;
     }
-    console.log(`[Notification - WhatsApp Sent] Alert sent to KPN Sales Team regarding ${enquiry.name}`);
-    return true;
+
+    if (!campaignName) {
+      console.warn('[Notification - WhatsApp] WHATSAPP_API_KEY is set, but AISENSY_CAMPAIGN_NAME is empty in .env. Skipping AiSensy API call.');
+      return false;
+    }
+
+    const destination = formatWhatsAppNumber(enquiry.phone);
+    if (!destination) {
+      console.warn('[Notification - WhatsApp] Invalid customer phone number, skipping AiSensy.');
+      return false;
+    }
+
+    const paramCount = parseInt(process.env.AISENSY_TEMPLATE_PARAMS_COUNT || '2', 10);
+    const allParams = [
+      enquiry.name || 'Customer',
+      enquiry.projectName || 'KPN Promoters',
+      enquiry.phone || '',
+      enquiry.email || '',
+    ];
+    const templateParams = paramCount > 0 ? allParams.slice(0, paramCount) : [];
+
+    try {
+      const response = await fetch('https://backend.aisensy.com/campaign/t1/api/v2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apiKey,
+          campaignName,
+          destination,
+          userName: enquiry.name || 'Customer',
+          source: enquiry.source || 'Website Lead',
+          templateParams,
+        }),
+      });
+
+      const resultText = await response.text();
+      if (!response.ok) {
+        console.warn(`[Notification - AiSensy Error] Status ${response.status}: ${resultText}`);
+        return false;
+      }
+
+      console.log(`[Notification - WhatsApp Sent] AiSensy campaign "${campaignName}" triggered for ${destination}`);
+      return true;
+    } catch (err) {
+      console.warn('[Notification - AiSensy Request Failed]:', err.message);
+      return false;
+    }
   }
 }
 
@@ -468,6 +526,7 @@ export class NotificationDispatcher {
       new EmailNotificationProvider(),
       new WhatsAppNotificationProvider(),
       new SMSNotificationProvider(),
+      new SellDoNotificationProvider(),
     ];
   }
 

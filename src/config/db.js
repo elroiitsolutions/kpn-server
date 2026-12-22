@@ -58,6 +58,10 @@ export const connectDB = async () => {
       if (!existingColNames.has('seoKeywords')) {
         await sequelize.query("ALTER TABLE `projects` ADD COLUMN `seoKeywords` TEXT");
       }
+      if (!existingColNames.has('sellDoSrd')) {
+        await sequelize.query("ALTER TABLE `projects` ADD COLUMN `sellDoSrd` VARCHAR(100) DEFAULT ''");
+        console.log("[Migration] Added missing 'sellDoSrd' column to 'projects' table.");
+      }
 
       const [blogCols] = await sequelize.query("SHOW COLUMNS FROM `blogs`");
       const existingBlogCols = new Set(blogCols.map((c) => c.Field));
